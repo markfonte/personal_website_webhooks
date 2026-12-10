@@ -69,8 +69,9 @@ start() {
 	if "$pm2" describe api >/dev/null 2>&1; then
 		"$pm2" stop api || true
 	fi
-	rm package-lock.json || true
-	npm install --legacy-peer-deps
+	# Install exactly the lockfile. `npm install` kept older packages from the
+	# previous node_modules, so production ran versions nobody tested.
+	npm ci
 	echo "Successful api install"
 	if "$pm2" describe api >/dev/null 2>&1; then
 		"$pm2" restart api
@@ -80,8 +81,7 @@ start() {
 	"$pm2" save
 	echo "Restarted api"
 	cd ../client
-	rm package-lock.json || true
-	npm install --legacy-peer-deps
+	npm ci
 	echo "Successful client install"
 	npm run build
 	echo "Finished redeploy script at: $(date)"
