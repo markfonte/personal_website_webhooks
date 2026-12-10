@@ -9,10 +9,10 @@ usage() {
 	echo "Usage: $0 start"
 }
 
-# The daemon is the PM2 installed under Node v22.3.0. /usr/bin/pm2 is 3.5.0 and
+# The daemon is the PM2 installed under Node v26.15.0. /usr/bin/pm2 is 3.5.0 and
 # prints a warning before JSON, which breaks the process-list parse below.
 pm2_bin() {
-	local candidate="$HOME/.nvm/versions/node/v22.3.0/bin/pm2"
+	local candidate="$HOME/.nvm/versions/node/v26.15.0/bin/pm2"
 	if [[ -x "$candidate" ]]; then
 		echo "$candidate"
 		return
